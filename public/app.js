@@ -47,7 +47,7 @@ function applyTheme(mode){document.documentElement.dataset.theme=mode;document.q
 applyTheme(localStorage.getItem('faaahhh-theme')||'light');
 themeButton.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 // Keep the sidebar focused on files; settings remain out of the primary navigation.
-document.querySelector('#settings-open')?.closest('.sidebar-bottom')?.remove();
+
 const searchIndex=n=>n._search||(n._search=[n.title,n.filename,n.description,...(n.tags||[]),...(n.cells||[]).map(c=>c.source)].join(' ').toLocaleLowerCase());
 getVisible=function(){const q=$('#search-input').value.trim().toLocaleLowerCase();let list=[...notebooks];if(currentView==='starred')list=list.filter(n=>n.starred);if(currentView==='recent')list=list.filter(n=>n.lastOpened).sort((a,b)=>b.lastOpened-a.lastOpened).slice(0,20);if(currentCollection)list=list.filter(n=>n.collection===currentCollection);if(q)list=list.filter(n=>searchIndex(n).includes(q));const sort=$('#sort-select').value;if(sort==='name')list.sort((a,b)=>a.title.localeCompare(b.title));else if(sort==='created')list.sort((a,b)=>b.created-a.created);else list.sort((a,b)=>b.updated-a.updated);return list};
 const normalizeSearch=s=>String(s||'').toLocaleLowerCase().replace(/\.ipynb\b/g,'').replace(/[_\-]+/g,' ').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
